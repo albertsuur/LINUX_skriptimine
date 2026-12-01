@@ -1,0 +1,23 @@
+#!/bin/bash
+# Skript väljastab kasutaja määratud ridade ja tärnide arvuga kujundi.
+
+# Küsime kasutajalt ridade arvu.
+echo -n "Sisesta ridade arv: "
+read readearv
+
+# Küsime kasutajalt tärnide arvu ühes reas.
+echo -n "Sisesta tärnide arv reas: "
+read tarnidearv
+
+# Välimine tsükkel määrab ridade arvu.
+for (( i=1; i<=readearv; i++ ))
+do
+    # Sisemine tsükkel väljastab igale reale tärnid.
+    for (( j=1; j<=tarnidearv; j++ ))
+    do
+        echo -n "* "
+    done
+
+    # Liigume järgmisele reale.
+    echo ""
+done
