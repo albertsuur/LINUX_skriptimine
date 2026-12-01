@@ -1,0 +1,16 @@
+#!/bin/bash
+# Skript väljastab 5 rida, igas reas 5 tärni.
+# Kasutame kahte sisseehitatud for-tsüklit.
+
+# Välimine tsükkel määrab ridade arvu.
+for (( i=1; i<=5; i++ ))
+do
+    # Sisemine tsükkel väljastab igale reale 5 tärni.
+    for (( j=1; j<=5; j++ ))
+    do
+        echo -n "* "
+    done
+
+    # Liigume järgmisele reale.
+    echo ""
+done
