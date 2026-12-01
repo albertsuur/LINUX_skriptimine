@@ -1,0 +1,19 @@
+#!/bin/bash
+# Skript väljastab kasutaja määratud ridade arvuga tärnidest kolmnurga.
+
+# Küsime kasutajalt ridade arvu.
+echo -n "Sisesta ridade arv: "
+read readearv
+
+# Välimine tsükkel määrab ridade arvu.
+for (( i=1; i<=readearv; i++ ))
+do
+    # Sisemine tsükkel väljastab tärne vastavalt rea numbrile.
+    for (( j=1; j<=i; j++ ))
+    do
+        echo -n "* "
+    done
+
+    # Liigume järgmisele reale.
+    echo ""
+done
