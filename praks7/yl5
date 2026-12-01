@@ -1,0 +1,25 @@
+#!/bin/bash
+# Skript väljastab kujundi, kus igal real on o-d ja tärnid.
+
+# Küsime kasutajalt ridade arvu.
+echo -n "Sisesta ridade arv: "
+read readearv
+
+# Välimine tsükkel määrab ridade arvu.
+for (( i=1; i<=readearv; i++ ))
+do
+    # Sisemine tsükkel väljastab kõigepealt o-sümbolid.
+    for (( j=1; j<=readearv-i; j++ ))
+    do
+        echo -n "o "
+    done
+
+    # Järgmine tsükkel väljastab tärnid.
+    for (( j=1; j<=i; j++ ))
+    do
+        echo -n "* "
+    done
+
+    # Liigume järgmisele reale.
+    echo ""
+done
