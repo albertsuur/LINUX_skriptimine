@@ -1,0 +1,29 @@
+#!/bin/bash
+# Skript joonistab kasutaja määratud suurusega tärnidest ristküliku.
+
+# Küsime kasutajalt ridade arvu.
+echo -n "Sisesta ridade arv: "
+read readearv
+
+# Küsime kasutajalt tärnide arvu reas.
+echo -n "Sisesta tärnide arv reas: "
+read tarnidearv
+
+# Välimine tsükkel määrab ridade arvu.
+for (( i=1; i<=readearv; i++ ))
+do
+    # Sisemine tsükkel määrab sümbolite asukohad reas.
+    for (( j=1; j<=tarnidearv; j++ ))
+    do
+        # Esimesel ja viimasel real väljastame ainult tärnid.
+        # Sisemistel ridadel väljastame tärnid ainult servades.
+        if [[ $i -eq 1 || $i -eq $readearv || $j -eq 1 || $j -eq $tarnidearv ]]; then
+            echo -n "* "
+        else
+            echo -n "  "
+        fi
+    done
+
+    # Liigume järgmisele reale.
+    echo ""
+done
