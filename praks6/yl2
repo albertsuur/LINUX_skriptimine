@@ -1,0 +1,32 @@
+#!/bin/bash
+# Skript arvutab kasutaja sisestatud taisarvu numbrite summa.
+
+echo -n "Sisesta suvaline taisarv: "
+read arv
+
+# Kontrollime, kas sisestatud vaartus on taisarv.
+if [[ ! "$arv" =~ ^-?[0-9]+$ ]]; then
+    echo "Viga! Palun sisesta taisarv."
+    exit 1
+fi
+
+# Kontrollime, kas arv on negatiivne.
+mark=1
+if [[ "$arv" == -* ]]; then
+    mark=-1
+    arv=${arv#-}
+fi
+
+summa=0
+
+# Liidame arvus olevad numbrid kokku.
+while [[ -n "$arv" ]]; do
+    number=${arv: -1}
+    summa=$((summa + number))
+    arv=${arv%?}
+done
+
+# Rakendame tulemusele algse arvu margi.
+summa=$((summa * mark))
+
+echo "Arvu numbrite summa on: $summa"
