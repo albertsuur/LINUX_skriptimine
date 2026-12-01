@@ -1,0 +1,17 @@
+#!/bin/bash
+#
+# Skript arvutab arvude, mis jaavad vahemikku 1-10 ja mis on paarisarvud, summa
+
+#summa=0
+
+for (( arv=1; arv<=10; arv++ ))
+do
+    # Kontrollime, kas arv on paarisarv.
+    if [ $((arv % 2)) -eq 0 ]
+    then
+        summa=$((summa + arv))
+    fi
+done
+
+echo "arvudee, mis jaavad vahemikku 1-10 ja mis on paarisarvud summa on: $summa"
+
