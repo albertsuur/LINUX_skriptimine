@@ -1,0 +1,36 @@
+#!/bin/bash
+# Skript kontrollib, kas kasutaja sisestatud arv on algarv.
+
+echo -n "Sisesta suvaline arv: "
+read arv
+
+# Kontrollime, kas sisestati täisarv.
+if [[ ! "$arv" =~ ^[0-9]+$ ]]; then
+    echo "Viga! Palun sisesta positiivne täisarv."
+    exit 1
+fi
+
+# Arvud, mis on väiksemad kui 2, ei ole algarvud.
+if [ "$arv" -lt 2 ]; then
+    echo "$arv - ei ole algarv"
+    exit 0
+fi
+
+jagaja=2
+algarv=1
+
+# Kontrollime, kas arv jagub mõne arvuga alates kahest.
+while [ "$jagaja" -lt "$arv" ]; do
+    if [ $((arv % jagaja)) -eq 0 ]; then
+        algarv=0
+        break
+    fi
+    jagaja=$((jagaja + 1))
+done
+
+# Väljastame kontrolli tulemuse.
+if [ "$algarv" -eq 1 ]; then
+    echo "$arv - on algarv"
+else
+    echo "$arv - ei ole algarv"
+fi
