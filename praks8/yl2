@@ -1,0 +1,6 @@
+#!/bin/bash
+# Skript väljastab iseenda lähtekoodi tagurpidi.
+
+# Loeme skripti faili, pöörame ridade ja märkide järjekorra ümber.
+cat "$0" | tac | rev
+
