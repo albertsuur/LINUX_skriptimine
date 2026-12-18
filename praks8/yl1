@@ -1,0 +1,29 @@
+#!/bin/bash
+# Programm leiab õnnenumbrid vahemikus 1000–9999.
+
+# Kontrollime kõiki neljakohalisi arve.
+for (( algne=1000; algne<=9999; algne++ ))
+do
+    arv=$algne
+
+    # Liidame arvu numbrid kokku.
+    while (( arv > 9 ))
+    do
+        summa=0
+
+        while (( arv > 0 ))
+        do
+            number=$(( arv % 10 ))
+            summa=$(( summa + number ))
+            arv=$(( arv / 10 ))
+        done
+
+        arv=$summa
+    done
+
+    # Kui lõpptulemus on 7, väljastame algse arvu.
+    if (( arv == 7 ))
+    then
+        echo "$algne"
+    fi
+done
