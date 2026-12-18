@@ -1,0 +1,43 @@
+#!/bin/bash
+# Skript genereerib viis erinevat lotonumbrit vahemikus 1–50.
+
+# Loome ajutise faili genereeritud numbrite hoidmiseks.
+ajutine=$(mktemp)
+
+# Kogume viis erinevat numbrit.
+while [ "$(wc -l < "$ajutine")" -lt 5 ]
+do
+    number=$(( RANDOM % 50 + 1 ))
+
+    # Kontrollime, kas number on juba olemas.
+    if ! grep -qx "$number" "$ajutine"
+    then
+        echo "$number" >> "$ajutine"
+    fi
+done
+
+# Lisame tulemusele kuupäeva ja kellaaja.
+kuupaev=$(date '+%d.%m.%Y %H:%M:%S')
+tulemused=$(cat "$ajutine")
+
+# Küsime kasutajalt, kuidas tulemus esitada.
+echo "Kuidas soovid tulemusi esitada?"
+echo "1 - Kuva terminalis"
+echo "2 - Salvesta faili"
+read -p "Tee valik (1 või 2): " valik
+
+if [ "$valik" = "1" ]
+then
+    echo "Genereerimise aeg: $kuupaev"
+    echo "Lotonumbrid: $tulemused"
+elif [ "$valik" = "2" ]
+then
+    echo "Genereerimise aeg: $kuupaev" >> lotonumbrid.txt
+    echo "Lotonumbrid: $tulemused" >> lotonumbrid.txt
+    echo "Tulemused salvestati faili lotonumbrid.txt."
+else
+    echo "Vigane valik!"
+fi
+
+# Kustutame ajutise faili.
+rm "$ajutine"
